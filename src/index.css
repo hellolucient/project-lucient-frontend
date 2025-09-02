@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font */
+@import '@fontsource-variable/inter';
+
+/* Line clamp utilities for text truncation */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  
+  .line-clamp-4 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+}
+
+@layer base {
+  body {
+    /* Apply Inter as the default font */
+    font-family: 'InterVariable', system-ui, sans-serif;
+    /* Set new base background and text color */
+    @apply bg-brand-light text-brand-dark;
+    /* Improve default text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Refine Prose styles using new palette */
+  .prose {
+    @apply text-brand-dark;
+  }
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+     @apply text-brand-darker;
+  }
+  .prose a {
+    /* Use brand-blue for links */
+    @apply text-brand-blue border-b border-sky-200 hover:border-brand-blue;
+    text-decoration-line: none;
+    @apply transition-colors duration-150;
+  }
+   .prose a:hover {
+     @apply text-sky-700; /* Slightly darker blue on hover */
+   }
+    /* Add other prose overrides if needed (e.g., code blocks, blockquotes) */
+}
+
+/* Add scroll margin for fixed header */
+/* Consider moving prose specific styles elsewhere if index.css grows */
+/* Update scroll margin for new header height */
+.prose [id] {
+  scroll-margin-top: 80px; /* Updated for h-20 header */ 
+}
